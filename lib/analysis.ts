@@ -2,7 +2,7 @@ import {perspective,sumStats,type Game,type Scope} from './hockey.ts';
 export function teamGames(games:Game[],team:string,range:string,venue:string){let rows=games.filter(g=>(g.home===team||g.away===team)&&(venue==='all'||(venue==='home'?g.home===team:g.away===team))).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));if(range!=='all')rows=rows.slice(-Number(range));return rows;}
 export function aggregate(games:Game[],team:string,scope:Scope){return sumStats(games.flatMap(g=>{const s=perspective(g,team,scope);return s?[s]:[]}));}
 export function rankTeamPerformance<T extends ReturnType<typeof sumStats>&{team:string}>(rows:T[],metric:string){
- const value=(r:T)=>metric==='xgf'?r.xgf:metric==='xga'?r.xga:metric==='xgfRate'?(r.n>0?r.xgf/r.n:null):metric==='xgaRate'?(r.n>0?r.xga/r.n:null):metric==='corsi'?r.corsi:metric==='goalShare'?r.goalShare:metric==='shooting'?r.shooting:r.share;
+ const value=(r:T)=>metric==='xgf'?r.xgf:metric==='xga'?r.xga:metric==='xgfRate'?(r.n>0?r.xgf/r.n:null):metric==='xgaRate'?(r.n>0?r.xga/r.n:null):metric==='corsi'?r.corsi:metric==='goalShare'?r.goalShare:metric==='shooting'?r.shooting:metric==='pdo'?r.pdo:r.share;
  const direction=metric==='xga'||metric==='xgaRate'?1:-1;
  return [...rows].sort((a,b)=>{const av=value(a),bv=value(b);if(av===null)return bv===null?a.team.localeCompare(b.team,'sv'):1;if(bv===null)return -1;return direction*(av-bv)||a.team.localeCompare(b.team,'sv');});
 }
