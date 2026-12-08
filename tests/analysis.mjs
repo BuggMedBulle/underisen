@@ -52,3 +52,18 @@ assert.equal(rankTeamPerformance(perfRows,'xgaRate')[0].team,'A');
 assert.equal(rankTeamPerformance([...perfRows,{...baseRow,team:'Missing',n:0,xgf:0,xga:0}],'xgaRate').at(-1).team,'Missing');
 assert.equal(perfRows[0].team,'A');
 console.log('PASS isolated xGF/xGA ranks: totals versus per-game rates, defense direction, missing denominators and immutable input.');
+
+// PDO uses pooled shot counts in both directions, so a short game cannot skew the result.
+const pdoGame=(gf,ga,sog,soga)=>({gf,ga,sog,soga,xgf:0,xga:0});
+const pooled=sumStats([pdoGame(1,1,2,5),pdoGame(1,2,18,45)]);
+assert.equal(pooled.pdo,104);
+assert.equal(sumStats([pdoGame(0,0,10,10)]).pdo,100);
+assert.equal(sumStats([pdoGame(0,0,10,0)]).pdo,null);
+assert.equal(sumStats([pdoGame(1,1,20,20),pdoGame(0,0,10,undefined)]).pdo,null);
+assert.equal(sumStats([pdoGame(2,0,1,10),pdoGame(0,0,20,30)]).pdo,null);
+assert.deepEqual(rankTeamPerformance([
+ {...sumStats([pdoGame(0,0,10,0)]),team:'A'},
+ {...sumStats([pdoGame(1,2,20,20)]),team:'B'},
+ {...pooled,team:'C'}
+],'pdo').map(r=>r.team),['C','B','A']);
+console.log('PASS PDO: pooled conversion and saves, scoreless games, missing coverage and ranking.');
