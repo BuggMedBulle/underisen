@@ -37,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event_name == 'schedule' && 'main' || github.sha }}
+          ref: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'main' || github.ref }}
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
@@ -104,12 +104,12 @@ jobs:
       - name: Build static site
         run: pnpm build
       - name: Keep validated match data in repository
-        if: env.REFRESH_DATA == 'true'
+        if: env.REFRESH_DATA == 'true' && github.ref == 'refs/heads/main'
         run: |
           git add data/ha-2026.json public/data/ha-2026.json data/shl-2026.json public/data/shl-2026.json data/xg-model.json data/model-evaluation.json data/goalie-history.json data/special-teams.json public/data/special-teams.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update verified hockey match data'
-            git push
+            git push origin HEAD:refs/heads/main
           fi
       - uses: actions/upload-pages-artifact@v4
         with:
