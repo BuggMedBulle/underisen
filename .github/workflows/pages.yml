@@ -13,17 +13,16 @@ on:
         type: boolean
         default: false
   schedule:
-    # After match nights in both leagues, in Swedish local time including DST.
-    - cron: '0 22 * * *'
+    # Both leagues play outside the main SHL match days as well.
+    # Start just after 22, away from the busiest minute, and retry after late games.
+    - cron: '3,23,43 22 * * *'
       timezone: 'Europe/Stockholm'
-    # Extra opportunities if the primary scheduled event is delayed or a source is unavailable.
-    - cron: '17,37 22 * * *'
+    - cron: '13 23 * * *'
       timezone: 'Europe/Stockholm'
-    - cron: '17 23 * * *'
+    - cron: '7 4 * * *'
       timezone: 'Europe/Stockholm'
-    # Daily fallback for late games, rescheduled games and source updates.
-    - cron: '23 0 * * *'
-      timezone: 'Europe/Stockholm'
+env:
+  REFRESH_DATA: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.refresh_data || inputs.retrain_model)) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-data]')) }}
 permissions:
   contents: read
 concurrency:
@@ -37,6 +36,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.sha }}
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
@@ -58,25 +59,52 @@ jobs:
           python scripts/train-xg.py
           node scripts/prepare-history.mjs
       - name: Refresh SHL snapshot
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.refresh_data || inputs.retrain_model))
-        run: pnpm sync:shl
+        if: env.REFRESH_DATA == 'true'
+        run: |
+          if ! pnpm sync:shl; then
+            git restore --source=HEAD -- data/shl-2026.json public/data/shl-2026.json
+            echo '::warning::SHL refresh failed; retaining its previous verified match data.'
+            echo 'SHL could not be refreshed; its previous verified match data was retained.' >> "$GITHUB_STEP_SUMMARY"
+            touch "$RUNNER_TEMP/shl-refresh-failed"
+          fi
       - name: Refresh Hockeyallsvenskan snapshot
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.refresh_data || inputs.retrain_model))
+        if: env.REFRESH_DATA == 'true'
         run: |
           if ! pnpm sync:ha; then
             git restore --source=HEAD -- data/ha-2026.json public/data/ha-2026.json
             echo '::warning::Hockeyallsvenskan refresh failed; keeping its previous verified snapshot and continuing SHL publication.'
-            echo 'Hockeyallsvenskan could not be refreshed. Its previous verified snapshot was retained; SHL publication continues.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Hockeyallsvenskan could not be refreshed; its previous verified match data was retained.' >> "$GITHUB_STEP_SUMMARY"
+            touch "$RUNNER_TEMP/ha-refresh-failed"
           fi
       - name: Refresh official powerplay and boxplay
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.refresh_data || inputs.retrain_model))
-        run: pnpm sync:special-teams
+        if: env.REFRESH_DATA == 'true'
+        run: |
+          if ! pnpm sync:special-teams; then
+            git restore --source=HEAD -- data/special-teams.json public/data/special-teams.json
+            echo '::warning::Special teams refresh failed; retaining its previous verified data.'
+          fi
+      - name: Report match data through date
+        if: env.REFRESH_DATA == 'true'
+        run: |
+          for snapshot in shl ha; do
+            node --input-type=module -e '
+              import fs from "node:fs";
+              const league = process.argv[1];
+              const data = JSON.parse(fs.readFileSync(`data/${league}-2026.json`, "utf8"));
+              const latest = data.games.map(game => game.date).sort().at(-1);
+              console.log(`- ${league.toUpperCase()}: ${data.games.length} matches through ${latest} (data updated ${data.updatedAt})`);
+            ' "$snapshot" >> "$GITHUB_STEP_SUMMARY"
+          done
+          if [[ -f "$RUNNER_TEMP/shl-refresh-failed" && -f "$RUNNER_TEMP/ha-refresh-failed" ]]; then
+            echo '::error::Neither league could be refreshed.'
+            exit 1
+          fi
       - name: Validate analysis
         run: pnpm test
       - name: Build static site
         run: pnpm build
       - name: Keep validated match data in repository
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.refresh_data || inputs.retrain_model))
+        if: env.REFRESH_DATA == 'true'
         run: |
           git add data/ha-2026.json public/data/ha-2026.json data/shl-2026.json public/data/shl-2026.json data/xg-model.json data/model-evaluation.json data/goalie-history.json data/special-teams.json public/data/special-teams.json
           if ! git diff --cached --quiet; then
