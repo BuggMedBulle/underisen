@@ -40,7 +40,7 @@ export function PointsLandscape({rows,team,onSelect}:{rows:PointsRow[];team:stri
     {scale.ticks.map(t=><div key={t} className="points-landscape-tick" style={{top:y(t)}}><span>{fmt(t,metric)}</span></div>)}
     <svg className="points-landscape-lines" viewBox={`0 0 1000 ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
      <line x1="350" x2="350" y1={TOP} y2={BOTTOM} stroke="currentColor" opacity=".3" vectorEffect="non-scaling-stroke"/>
-     {cuts.map((cut,i)=><line key={i} x1="125" x2="465" y1={y(cut.value)} y2={y(cut.value)} stroke={zones[i].color} strokeWidth="1.5" strokeDasharray="5 4" vectorEffect="non-scaling-stroke"/>)}
+     {cuts.map((cut,i)=><line key={i} x1="125" x2="465" y1={y(cut.value)} y2={y(cut.value)} stroke={zones[i===2?3:i].color} strokeWidth="1.5" strokeDasharray="5 4" vectorEffect="non-scaling-stroke"/>)}
      {ordered.map((r,i)=>{
       const color=r.team===team?'var(--ink-accent)':cuts.length?zones[zoneOf(i)].color:'var(--ink-muted)';
       return <path key={r.team} d={`M350 ${anchors[i]} H380 L445 ${labels[i]} H465`} fill="none" stroke={color} opacity={r.team===team?1:.75} strokeWidth={r.team===team?2:1.2} vectorEffect="non-scaling-stroke"/>;
@@ -58,7 +58,7 @@ export function PointsLandscape({rows,team,onSelect}:{rows:PointsRow[];team:stri
    </div>
    {cuts.length===3&&<div className="points-landscape-legend">{zones.map(z=><span key={z.label}><i style={{backgroundColor:z.color}}/>{z.label} <small>{z.range}</small></span>)}</div>}
    {own&&<div className="points-landscape-summary"><span><ClubLogo team={team} size={25} decorative/><strong>{team}</strong> · plats {rank}</span>{cuts.length===3&&<><span>Upp till topp 6 <strong>{fmt(Math.max(0,ordered[5].value-own.value),metric)}</strong></span><span>Marginal till kval <strong>{fmt(own.value-ordered[12].value,metric)}</strong></span></>}</div>}
-   <p className="chart-note">Slutresultat i Under isens matchunderlag, inte pågående matcher. {metric==='ppg'?'Poängsnitt = poäng / spelade matcher. Zonerna följer den alternativa ordningen. ':'Strecken ligger mellan lagen på respektive sida om gränsen. '}{cuts.some(c=>c.tied)?'Vid lika värde sammanfaller placeringarna på skalan; övriga tabellkriterier avgör ordningen. ':''}{!cuts.length?'Zoner visas när samtliga 14 lag finns i underlaget.':''}</p>
+   <p className="chart-note">Slutresultat i Under isens matchunderlag, inte pågående matcher. {metric==='ppg'?'Poängsnitt = poäng / spelade matcher. Zonerna följer den alternativa ordningen. ':''}{cuts.length===3?'Strecken ligger på värdet för lag 6, 10 och 13. ':''}{cuts.some(c=>c.tied)?'Vid lika värde sammanfaller placeringarna på skalan; övriga tabellkriterier avgör ordningen. ':''}{!cuts.length?'Zoner visas när samtliga 14 lag finns i underlaget.':''}</p>
   </div>
  </section>;
 }
