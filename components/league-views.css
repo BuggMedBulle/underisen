@@ -1,0 +1,28 @@
+.league-main-tabs{gap:20px!important;margin-bottom:24px}
+.league-main-tabs>[data-slot=tabs-list]{display:flex;align-items:center;gap:4px;padding:4px;height:44px;background:var(--surface-raised);max-width:100%}
+.league-main-tabs>[data-slot=tabs-list]>[data-slot=tabs-trigger]{font-size:13px;padding:8px 20px;white-space:nowrap;min-width:0}
+.league-main-tabs>[data-slot=tabs-list]>[data-state=active]{background:var(--surface);color:var(--ink-accent);border-color:transparent}
+.league-main-tabs>.league-tab-content{min-width:0}
+.league-tab-content>.points-landscape{margin-top:0}
+.league-actual-table>.panel-heading{padding-bottom:12px}
+.league-actual-table>.panel-heading p{margin:0}
+.league-expected{margin:24px 0}
+.league-expected>details>summary,.league-expected-method>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650}
+.league-expected>details>summary::-webkit-details-marker,.league-expected-method>summary::-webkit-details-marker{display:none}
+.league-expected>details>summary::after,.league-expected-method>summary::after{content:'+';font-size:19px;color:var(--ink-muted);flex-shrink:0}
+.league-expected>details[open]>summary::after,.league-expected-method[open]>summary::after{content:'−'}
+.league-expected>details>summary{padding:20px 24px}
+.league-expected>details>summary small{font-weight:400;color:var(--ink-muted);display:block;margin-top:4px;line-height:1.45}
+.league-expected-method{margin:16px 24px 20px;color:var(--ink-secondary);font-size:12px;line-height:1.7}
+.league-expected-method>summary{padding:4px 0}
+.league-expected-method p{margin:8px 0 0}
+.league-perf-mobile-sort{display:none}
+@media(max-width:760px){
+ .league-main-tabs{gap:12px!important;margin-bottom:16px}
+ .league-main-tabs>[data-slot=tabs-list]{width:100%;height:42px}
+ .league-main-tabs>[data-slot=tabs-list]>[data-slot=tabs-trigger]{padding:6px 5px;font-size:12px;flex:1}
+ .league-expected>details>summary{padding:16px}
+ .league-expected-method{margin:12px 16px 16px}
+ .league-perf-mobile-sort{display:block;width:100%}
+ .league-perf-mobile-sort .picker{width:100%}
+}
