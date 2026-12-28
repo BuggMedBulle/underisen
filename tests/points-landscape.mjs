@@ -17,3 +17,23 @@ for(const metric of ['points','ppg']){
  assert.ok(ys[0]>=22&&ys.at(-1)<=588&&ys.every((y,i)=>i===0||y-ys[i-1]>=31));
 }
 console.log('PASS points landscape: points per game, cutoffs, ties, scale, label collision avoidance.');
+
+import {leagueViewFromQuery,shlStandingsRows,standingsPosition} from '../lib/league-view.ts';
+assert.equal(leagueViewFromQuery(null,null),'actual');
+assert.equal(leagueViewFromQuery('actual','share'),'actual');
+assert.equal(leagueViewFromQuery('landscape',null),'landscape');
+assert.equal(leagueViewFromQuery('performance',null),'performance');
+assert.equal(leagueViewFromQuery('xg',null),'performance');
+assert.equal(leagueViewFromQuery('expected',null),'performance');
+assert.equal(leagueViewFromQuery(null,'xgfRate'),'performance');
+const testGames=[
+ {home:'A',away:'B',resultHome:4,resultAway:2,overtime:false},
+ {home:'C',away:'A',resultHome:3,resultAway:2,overtime:true},
+ {home:'B',away:'C',resultHome:1,resultAway:0,overtime:true},
+];
+const actual=shlStandingsRows(testGames);
+assert.deepEqual(actual.map(r=>[r.team,r.points,r.played,r.wins,r.losses]),[['A',4,2,1,1],['C',3,2,1,1],['B',2,2,1,1]]);
+assert.equal(standingsPosition(actual,actual[1]),2);
+assert.equal(standingsPosition([actual[0],{...actual[0],team:'D'}],actual[0]),1);
+assert.deepEqual(landscapeRows(actual,'ppg').map(r=>r.value),[2,1.5,1]);
+console.log('PASS league navigation: default view, legacy links, actual standings, ties, PPG.');
