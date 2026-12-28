@@ -14,7 +14,8 @@ export function landscapeRows(rows:PointsRow[],metric:PointsMetric){
 
 export function landscapeCuts(rows:ReturnType<typeof landscapeRows>){
  // SHL has 14 teams. Do not infer playoff boundaries from incomplete league membership.
- return rows.length===14?[5,9,11].map(i=>({value:(rows[i].value+rows[i+1].value)/2,tied:rows[i].value===rows[i+1].value})):[];
+ // The sixth and tenth teams set the playoff targets; thirteenth sets the relegation threshold.
+ return rows.length===14?[[5,6],[9,10],[12,11]].map(([i,j])=>({value:rows[i].value,tied:rows[i].value===rows[j].value})):[];
 }
 
 export function landscapeScale(values:number[],metric:PointsMetric){
