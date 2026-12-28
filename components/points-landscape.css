@@ -1,0 +1,31 @@
+.points-landscape{margin:24px 0}
+.points-landscape-heading{flex-wrap:wrap;gap:12px}
+.points-landscape-content{padding:0 24px 20px}
+.points-landscape-plot{position:relative;width:100%;max-width:740px;margin:0 auto}
+.points-landscape-band{position:absolute;left:12.5%;width:22.5%;display:grid;place-items:center;overflow:hidden;text-align:center;padding:0 3px;font-size:11px;font-weight:650;line-height:1.15;overflow-wrap:anywhere}
+.points-landscape-tick{position:absolute;left:0;right:0;border-top:1px solid var(--outline);opacity:.65;pointer-events:none}
+.points-landscape-tick span{position:absolute;left:0;transform:translateY(-50%);font-size:11px;color:var(--ink-muted);background:var(--surface);padding-right:4px;font-variant-numeric:tabular-nums}
+.points-landscape-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--ink-muted)}
+.points-landscape-dot{position:absolute;left:35%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.points-landscape-team{position:absolute;left:46.5%;right:0;display:flex;align-items:center;gap:7px;min-width:0;height:29px;transform:translateY(-50%);padding:2px 6px;border-radius:6px;text-align:left;color:var(--ink-strong);font-size:13px}
+.points-landscape-team:hover,.points-landscape-team:focus-visible{background:var(--surface-raised)}
+.points-landscape-team.is-own{background:var(--surface-accent);color:var(--ink-accent)}
+.points-landscape-team .club-logo,.points-landscape-team .club-fallback{flex-shrink:0}
+.points-landscape-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.points-landscape-team strong{font-family:"Space Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.points-landscape-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--ink-secondary);margin:8px 0 18px}
+.points-landscape-legend span,.points-landscape-summary span{display:flex;align-items:center;gap:6px}
+.points-landscape-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.points-landscape-legend small{color:var(--ink-muted)}
+.points-landscape-summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;padding:12px 0;border-top:1px solid var(--outline);font-size:12px;color:var(--ink-secondary)}
+.points-landscape-summary strong{color:var(--ink-strong)}
+.points-landscape-content>.chart-note{padding:0;margin:8px 0 0}
+@media(max-width:600px){
+ .points-landscape-content{padding:0 12px 16px}
+ .points-landscape-heading .table-mode{width:100%}
+ .points-landscape-heading .table-mode button{flex:1}
+ .points-landscape-team{font-size:11px;gap:4px;padding:2px 3px}
+ .points-landscape-band{font-size:9px}
+ .points-landscape-tick span{font-size:10px}
+ .points-landscape-legend{justify-content:flex-start;font-size:11px}
+}
