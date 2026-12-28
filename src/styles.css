@@ -239,17 +239,11 @@ input,select,textarea{font-family:inherit}
 
 .special-team-cards h3 .special-unit{display:block;font-size:12px;font-weight:400;line-height:1.5;margin-top:5px;color:var(--ink-explainer)}
 
-/* League selection and official Hockeyallsvenskan coverage. */
-.ha-coverage{margin:0 0 24px}.ha-coverage p{font-size:12px;color:var(--ink-secondary)}.ha-metric-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:24px}.ha-match-summary{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin:20px 0}.ha-match-summary>strong{font-size:36px}.ha-match-summary>p{width:100%;text-align:center;color:var(--ink-secondary);font-size:12px}.ha-goalie-dialog{width:min(960px,calc(100vw - 32px));max-width:960px!important;max-height:85vh;overflow:auto}.ha-comparison-pickers{margin-bottom:24px}.ha-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.ha-compare-grid .metric-grid{grid-template-columns:1fr;margin-top:20px;gap:12px}.table-mode button:disabled{cursor:default;opacity:.45}.ha-coverage strong{color:var(--ink-secondary)}@media(max-width:760px){.ha-metric-grid{grid-template-columns:1fr 1fr}.ha-compare-grid{grid-template-columns:1fr}.ha-match-summary{gap:14px}.ha-match-summary .league-team{font-size:12px}.ha-metric-grid .metric-value{font-size:26px}}@media(max-width:420px){.ha-metric-grid{grid-template-columns:1fr}}
+.table-mode button:disabled{cursor:default;opacity:.45}
 
 /* League and club selectors share the compact header controls. */
-.league-nav[data-slot=select-trigger]{width:74px;flex-shrink:0}
-.league-logo{display:block;width:40px;height:28px;object-fit:contain;flex-shrink:0}
-.league-nav .league-logo-shl,html.dark .league-menu .league-logo-shl{filter:brightness(0) invert(1)}
-.league-menu [data-slot=select-item]{min-height:48px;justify-content:center;padding-right:30px}
-.league-menu .league-logo{width:50px;height:34px}
-@media(max-width:1250px){.header-right{gap:8px}.header-right .favorite-nav{height:44px}.league-nav[data-slot=select-trigger]{width:70px}}
-@media(max-width:380px){.topbar{padding-inline:12px;gap:8px}.header-right{gap:5px}.league-nav[data-slot=select-trigger]{width:64px}.league-nav .league-logo{width:34px}}
+@media(max-width:1250px){.header-right{gap:8px}.header-right .favorite-nav{height:44px}}
+@media(max-width:380px){.topbar{padding-inline:12px;gap:8px}.header-right{gap:5px}}
 
 .league-sort-button{display:inline-flex;align-items:center;gap:5px;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}.league-sort-button:hover{color:var(--plot-own)}.league-sort-button:focus-visible{outline:2px solid var(--plot-own);outline-offset:4px;border-radius:3px}
 

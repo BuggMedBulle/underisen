@@ -1,6 +1,6 @@
 # Under isen
 
-En fristående, kostnadsfri analysplattform för fans av SHL och Hockeyallsvenskan. Förstå chansskapande,
+En fristående, kostnadsfri analysplattform för fans av SHL. Förstå chansskapande,
 målutfall och spelet bakom resultaten.
 
 ## Webbplats
@@ -40,18 +40,17 @@ bara en dag. GitHub- och SHL-tjänsternas tillgänglighet och gränser gäller.
 ## Uppdateringar
 
 Workflowen bygger på push till main. Den hämtar matchdata för båda ligorna
-varje kväll kl. 22:00 svensk tid och kontrollerar igen kl. 00:23. Svensk
+varje kväll med start kl. 22.03 och en nattlig reserv kl. 04.07. Svensk
 sommar- och vintertid följs. Körningen kan också startas manuellt med
 `refresh_data`. Efter sena matcher kan data dröja till nästa körning.
 Schemalagda GitHub-jobb kan försenas och inaktiveras efter 60 dagars
 inaktivitet i publika repos; kontrollera Actions. Knappen i Under isen
-läser senast publicerade data, inte ligornas tjänster direkt i webbläsaren.
+läser senast publicerade data, inte ligans tjänster direkt i webbläsaren.
 
 SHL-sync hämtar nya färdigspelade matcher och korrigeringar för senaste
 8 dagarna (max var 12h), tre matcher åt gången. Ofullständigt underlag,
 orimliga koordinater eller mål som inte matchar slutresultatet stoppar
-uppdateringen. Hockeyallsvenskans separata verifiering och databegränsningar
-beskrivs nedan. Den tidigare publiceringen behålls vid fel. Modellträning
+uppdateringen. Den tidigare publiceringen behålls vid fel. Modellträning
 körs inte vid sync.
 
 ## Utveckla lokalt
@@ -206,15 +205,6 @@ bytesintervall. Matchade urval, positionsreferenser och relativ lagjustering åt
 Hockeysiffrors artikel specificerar inte den exakta blandningen mellan relativ form
 och per 60, så även med data behöver vår fulla modell dokumenteras som en egen tolkning.
 
-### Hockeyallsvenskan
-
-Liga väljs med SHL/Hockeyallsvenskan-växlaren. `liga=ha` ingår i delade länkar; lag och favorit sparas separat för varje liga. Hockeyallsvenskan använder sin officiella publika statistik och riktiga klubbemblem. `pnpm sync:ha` verifierar samtliga spelade resultat, täckningen för lag/spelare/målvakter, matchantal, mål och special teams innan båda snapshotfilerna ersätts. Misslyckad hämtning behåller föregående publicerade version.
-
-HA:s nuvarande publika `play-by-play` innehåller skott, mål, assist och målvaktsbyten men **inga skottpositioner**. Därför beräknas inte xG, GSAx, skottkartor, xG-tabell eller offensivt bidrag för HA. Saknade värden visas som — och förklaras i gränssnittet. Säsongsstatistiken följer ligans officiella urval inklusive förlängning. Spelar- och målvaktsstatistik per match använder ett separat verifierat urval: ordinarie tid med båda målvakterna på isen. Saknad målvaktsidentitet gör matchstatistiken otillgänglig.
-
-GitHub Actions uppdaterar båda ligorna varje kväll kl. 22:00 svensk tid, med nattlig kontroll kl. 00:23. Den dagliga kvällskörningen täcker även Hockeyallsvenskans andra matchdagar. Inga betalda tjänster krävs.
-
-
 ## Inför omgången – SHL
 
 `vy=preview` visar alla matcher på valt speldatum och lyfter det valda lagets match
@@ -244,6 +234,5 @@ utan betalt AI-API. Matchprofil kräver minst tre matcher per lag. Låg xGA är 
 av ligasnittet, högt xGF >108 %, och lagens xGF jämförs från >15 % skillnad.
 Det är beskrivande trösklar, inte säkerhetstest eller en validerad vinstprognos.
 Skador, laguppställningar, startmålvakter och exakta resultat prognostiseras inte.
-Hockeyallsvenskan har ännu ingen preview; fliken visas bara när SHL är vald.
 `tests/preview.mjs` verifierar bland annat cutoff utan framtidsläckage, saknad data,
 periodurval, PP/BP-datum, schemavalidering och svensk tidszon vid DST-byte.
